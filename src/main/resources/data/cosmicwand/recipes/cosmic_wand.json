@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  S",
+    " E ",
+    "E  "
+  ],
+  "key": {
+    "S": { "item": "minecraft:nether_star" },
+    "E": { "item": "minecraft:end_rod" }
+  },
+  "result": { "item": "cosmicwand:cosmic_wand" }
+}

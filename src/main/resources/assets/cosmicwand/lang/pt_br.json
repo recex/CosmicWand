@@ -1,0 +1,10 @@
+{
+  "item.cosmicwand.cosmic_wand": "Varinha Cósmica",
+  "itemGroup.cosmicwand": "Cosmic Wand",
+  "key.categories.cosmicwand": "Cosmic Wand",
+  "key.cosmicwand.menu": "Escolher poder",
+  "key.cosmicwand.slot_q": "Skill Q",
+  "key.cosmicwand.slot_e": "Skill E",
+  "key.cosmicwand.slot_r": "Skill R",
+  "key.cosmicwand.slot_f": "Skill F"
+}

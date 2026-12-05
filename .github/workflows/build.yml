@@ -1,0 +1,38 @@
+name: Build mod
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      # Usa o Gradle 8.1.1 direto (nao precisa do gradlew no repositorio)
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.1.1
+
+      - name: Build
+        run: gradle build --no-daemon
+
+      - name: Enviar o .jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: cosmicwand-jar
+          path: build/libs/*.jar
+
+      - name: Enviar relatorio de erros
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-reports
+          path: build/reports
+          if-no-files-found: ignore
